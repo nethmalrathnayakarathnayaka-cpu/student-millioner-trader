@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millionaire Trader Hub | Premium Suite</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark-core: #0a0d14;
+            --bg-card-surface: #111622;
+            --accent-gold: #d4af37;
+            --accent-gold-glow: rgba(212, 175, 55, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #8a96a8;
+            --neon-green: #00ffa3;
+            --neon-red: #ff3e3e;
+            --border-color: #1d2636;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark-core);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Premium Navigation Bar */
+        nav {
+            background-color: rgba(11, 15, 24, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Multi-Page Tab System Layout */
+        .tabs-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-gold);
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-gold);
+            color: #000;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px var(--accent-gold-glow);
+        }
+
+        /* Hero Header Area */
+        header {
+            background: linear-gradient(180deg, rgba(17, 22, 34, 0.6) 0%, var(--bg-dark-core) 100%), 
+                        url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Content Sections Styling */
+        .main-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Lesson Layout Architecture */
+        .lesson-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .lesson-card {
+            background-color: var(--bg-card-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--accent-gold);
+            color: #000;
+            padding: 6px 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom-right-radius: 12px;
+        }
+
+        .lesson-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lesson-title i {
+            color: var(--accent-gold);
+        }
+
+        /* App Breakdowns Inside Lessons */
+        .app-comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .app-panel {
+            background: rgba(10, 13, 20, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .app-panel h4 {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .app-panel ul {
+            list-style: none;
+        }
+
+        .app-panel ul li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .app-panel ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+        }
+
+        .app-panel ul li strong {
+            color: var(--text-primary);
+        }
+
+        /* Indicator Buy/Sell Rule Cards */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .strategy-card {
+            background-color: var(--bg-card-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .strategy-card h3 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 15px;
+        }
+
+        .signal-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .signal-zone {
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .signal-zone.buy {
+            background: rgba(0, 255, 163, 0.05);
+            border: 1px solid rgba(0, 255, 163, 0.2);
+        }
+
+        .signal-zone.sell {
+            background: rgba(255, 62, 62, 0.05);
+            border: 1px solid rgba(255, 62, 62, 0.2);
+        }
+
+        .signal-zone h5 {
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .signal-zone.buy h5 { color: var(--neon-green); }
+        .signal-zone.sell h5 { color: var(--neon-red); }
+
+        /* Candlestick Layout Components */
+        .candle-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .candle-card {
+            background-color: var(--bg-card-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .candle-card:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .candle-header-img {
+            height: 160px;
+            background: linear-gradient(45deg, #161c2a, #222b3d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.1);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .candle-body {
+            padding: 25px;
+        }
+
+        .candle-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .candle-tag.bull { background: rgba(0, 255, 163, 0.15); color: var(--neon-green); }
+        .candle-tag.bear { background: rgba(255, 62, 62, 0.15); color: var(--neon-red); }
+
+        /* Timetable Session Styling */
+        .time-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-card-surface);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .time-table th, .time-table td {
+            padding: 18px 25px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .time-table th {
+            background-color: rgba(29, 38, 54, 0.5);
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .time-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            background: rgba(0, 255, 163, 0.1);
+            color: var(--neon-green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Footer & Signature System */
+        footer {
+            background-color: #05070a;
+            padding: 60px 40px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .watermark-text {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+
+        .developer-signature-box {
+            border: 1px dashed rgba(214, 175, 55, 0.4);
+            padding: 15px 35px;
+            border-radius: 50px;
+            background: rgba(214, 175, 55, 0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .dev-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+        }
+
+        .dev-signature {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(214,175,55,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Professional Navbar Grid Control -->
+    <nav>
+        <div class="brand-logo">MTH Pro Suite</div>
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchPage('course-modules')"><i class="fa-solid fa-graduation-cap"></i> Lessons</button>
+            <button class="tab-btn" onclick="switchPage('indicator-strategies')"><i class="fa-solid fa-chart-simple"></i> Indicators</button>
+            <button class="tab-btn" onclick="switchPage('candlestick-analysis')"><i class="fa-solid fa-fire"></i> Candle Mechanics</button>
+            <button class="tab-btn" onclick="switchPage('market-timings')"><i class="fa-solid fa-clock"></i> Timings</button>
+        </div>
+    </nav>
+
+    <!-- Header Block -->
+    <header>
+        <h1>Millionaire Trader Hub</h1>
+        <p>Architecting institutional execution frameworks across Crypto, Forex, and Fixed-Time Binary Markets.</p>
+    </header>
+
+    <div class="main-wrapper">
+
+        <!-- SUB-PAGE 1: LESSONS (1 TO 4 ARCHITECTURE) -->
+        <div id="course-modules" class="page-content active">
+            <div class="lesson-grid">
+                
+                <!-- Lesson 1 -->
+                <div class="lesson-card">
+                    <span class="lesson-badge">Lesson 01</span>
+                    <h3 class="lesson-title"><i class="fa-solid fa-wallet"></i> Infrastructure & Ecosystem Initialization</h3>
+                    <p class="var-text-secondary" style="color: var(--text-secondary); margin-bottom: 20px;">Understanding the functional setups, advanced operational controls, and foundational operational architecture for the three primary execution environments.</p>
+                    <div class="app-comparison-grid">
+                        <div class="app-panel">
+                            <h4><i class="fa-brands fa-bitcoin"></i> Binance Ecosystem</h4>
+                            <ul>
+                                <li><strong>Security Matrix:</strong> Deployment of hardware 2FA alongside complex withdrawal whitelists to prevent malicious liquidations.</li>
+                                <li><strong>Ledger System:</strong> Navigating order books, tracking market depth imbalances, and spotting institutional whale block orders.</li>
+                            </ul>
+                        </div>
+                        <div class="app-panel">
+                            <h4><i class="fa-solid fa-money-bill-transfer"></i> Forex Platforms (MT5)</h4>
+                            <ul>
+                                <li><strong>Broker Interface:</strong> Broker integration types (ECN/STP accounts) targeting raw spreads.</li>
+                                <li><strong>Pip Matrix:</strong> Standardized multi-asset precision calculations across major dollar and currency cross pairs.</li>
+                            </ul>
+                        </div>
+                        <div class="app-panel">
+                            <h4><i class="fa-solid fa-stopwatch"></i> Binary Systems</h4>
+                            <ul>
+                                <li><strong>Broker Choice:</strong> Selecting institutional-grade high payout processing interfaces (Pocket Option/IQ Option).</li>
+                                <li><strong>Volatility Filter:</strong> Clearing noise from standard asset feeds via strict quote validation processing.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 2 -->
+                <div class="lesson-card">
+                    <span class="lesson-badge">Lesson 02</span>
+                    <h3 class="lesson-title"><i class="fa-solid fa-gears"></i> Mechanics of Order Execution</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Mastering advanced execution configurations, order placement algorithms, and capital allocation matrices for precision tracking.</p>
+                    <div class="app-comparison-grid">
+                        <div class="app-panel">
+                            <h4><i class="fa-brands fa-bitcoin"></i> Binance Ecosystem</h4>
+                            <ul>
+                                <li><strong>Execution Engines:</strong> Advanced use of OCO (One-Cancels-the-Other) structures and automated trailing stop parameters.</li>
+                                <li><strong>Margin Safety:</strong> Isolating leverage structures (3x-10x max) away from global cross margin liabilities.</li>
+                            </ul>
+                        </div>
+                        <div class="app-panel">
+                            <h4><i class="fa-solid fa-money-bill-transfer"></i> Forex Platforms (MT5)</h4>
+                            <ul>
+                                <li><strong>Lot Sizing:</strong> Micro, mini, and standard contract lot modeling configured directly dynamically against portfolio drawdowns.</li>
+                                <li><strong>Risk Ceiling:</strong> Strict structural enforcement of the mathematical 1% maximum loss per asset commitment.</li>
+                            </ul>
+                        </div>
+                        <div class="app-panel">
+                            <h4><i class="fa-solid fa-stopwatch"></i> Binary Systems</h4>
+                            <ul>
+                                <li><strong>Time Expiry:</strong> Fixed-time parameters matching micro-momentum bursts across precise 1-minute and 5-minute durations.</li>
+                                <li><strong>Capital Management:</strong> Anti-martingale fractional compounding algorithms designed for fast structural recovery.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson 3 -->
+                <div class="lesson-card">
+                    <span class="lesson-badge">Lesson 03</span>
+                    <h3 class="lesson-title"><i class="fa-solid fa-chart-line"></i> Confluence & Indicator Strategies</h3>
+                    <p style="color: var(--text-secondary);">Transitioning away from single-variable data into mathematical validation systems. Combining exponential trend moving averages, structural oscillators, and price volume confirmations to isolate algorithmic confluence zones.</p>
+                </div>
+
+                <!-- Lesson 4 -->
+                <div class="lesson-card">
+                    <span class="lesson-badge">Lesson 04</span>
+                    <h3 class="lesson-title"><i class="fa-solid fa-bezier-curve"></i> Institutional Smart Money & Price Action</h3>
+                    <p style="color: var(--text-secondary);">Mapping structural order blocks, demand/supply imbalances, and liquidity generation patterns. This lesson tracks how algorithmic banking models trigger retail stop hunting protocols before changing trend delivery structures.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SUB-PAGE 2: INDICATORS BUY/SELL STRATEGIES -->
+        <div id="indicator-strategies" class="page-content">
+            <div class="strategy-grid">
+                
+                <div class="strategy-card">
+                    <h3>Moving Average Confluence (EMA 50 / 200)</h3>
+                    <p style="color: var(--text-secondary);">A systematic trend filter tracking macroeconomic asset shifts via exponential calculations.</p>
+                    <div class="signal-box">
+                        <div class="signal-zone buy">
+                            <h5>Golden Cross (BUY)</h5>
+                            EMA 50 breaks cleanly above EMA 200. Confirms aggressive institutional accumulation. Long on pullback validation.
+                        </div>
+                        <div class="signal-zone sell">
+                            <h5>Death Cross (SELL)</h5>
+                            EMA 50 prints structural cross beneath EMA 200. Indication of structural distribution phase. Short execution active.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strategy-card">
+                    <h3>RSI & MACD Divergence Mapping</h3>
+                    <p style="color: var(--text-secondary);">Isolating structural exhaustion by comparing mechanical indicators directly against naked price print paths.</p>
+                    <div class="signal-box">
+                        <div class="signal-zone buy">
+                            <h5>Bullish Divergence</h5>
+                            Price prints Lower Lows while the Oscillator forms Higher Lows. Signifies sellers losing control inside a discount array.
+                        </div>
+                        <div class="signal-zone sell">
+                            <h5>Bearish Divergence</h5>
+                            Price maps Higher Highs while Oscillator maps a lower structural peak. Highlights rapid momentum exhaustion.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strategy-card">
+                    <h3>Fibonacci Golden Ratio Confirmations</h3>
+                    <p style="color: var(--text-secondary);">Tracking mathematically modeled institutional reload ranges during multi-market pullbacks.</p>
+                    <div class="signal-box">
+                        <div class="signal-zone buy">
+                            <h5>Premium Discount (BUY)</h5>
+                            Price drops into alignment with the 0.50 or 0.618 golden retracement levels. Wait for lower timeframe rejection.
+                        </div>
+                        <div class="signal-zone sell">
+                            <h5>Premium Premium (SELL)</h5>
+                            Asset experiences extension rally into deep institutional supply coordinates hitting the 0.618 metric extension.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SUB-PAGE 3: CANDLESTICK MARKET ANALYSIS BY APP -->
+        <div id="candlestick-analysis" class="page-content">
+            <div class="candle-container">
+                
+                <!-- Binance Candle Logic -->
+                <div class="candle-card">
+                    <div class="candle-header-img"><i class="fa-brands fa-bitcoin"></i></div>
+                    <div class="candle-body">
+                        <span class="candle-tag bull">Binance Crypto</span>
+                        <h4 style="margin-bottom: 10px;">High-Volume Engulfing Matrix</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Crypto liquidity pools react violently to structural engulfing candles. When tracking high cap digital assets, a massive green close completely overshadowing a cluster of consolidation frames indicates institutional spot buyers are entering.</p>
+                    </div>
+                </div>
+
+                <!-- Forex Candle Logic -->
+                <div class="candle-card">
+                    <div class="candle-header-img"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="candle-body">
+                        <span class="candle-tag bear">Forex (MT5)</span>
+                        <h4 style="margin-bottom: 10px;">Order Block Liquidity Shadows</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Foreign exchange networks utilize long candle shadows (wicks) to target retail stop-losses stacked outside structural highs. Spotting a rapid rejection pin-bar tapping an old bank entry zone provides a high R:R framework.</p>
+                    </div>
+                </div>
+
+                <!-- Binary Candle Logic -->
+                <div class="candle-card">
+                    <div class="candle-header-img"><i class="fa-solid fa-stopwatch"></i></div>
+                    <div class="candle-body">
+                        <span class="candle-tag bull">Binary Options</span>
+                        <h4 style="margin-bottom: 10px;">Micro-Volume Rejection Wicks</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Inside the sub-m1 timeframe maps, candle body-to-wick scale balance is everything. If a fast-expanding candle hits a historical key level and leaves a 70% wick footprint within the final 15 seconds, expect immediate reversal setups.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SUB-PAGE 4: MARKET TIMINGS ACCROSS ALL ECOSYSTEMS -->
+        <div id="market-timings" class="page-content">
+            <table class="time-table">
+                <thead>
+                    <tr>
+                        <th>Asset Class / Session</th>
+                        <th>Optimal Trading Window (UTC / Local)</th>
+                        <th>Market Volatility Profile</th>
+                        <th>Strategic Execution Focus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Forex London / NY Overlap</strong></td>
+                        <td>13:00 - 17:00 UTC</td>
+                        <td><span class="status-badge">Maximum Volume</span></td>
+                        <td>High liquid execution across all USD major currency pairs. Minimizes spread impact.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Crypto Market Openings</strong></td>
+                        <td>13:30 & 00:00 UTC</td>
+                        <td><span class="status-badge" style="background:rgba(214,175,55,0.1); color:var(--accent-gold);">Aggressive</span></td>
+                        <td>Breakout trends triggered by traditional equity market openings and structural options settlements.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Binary Mid-Session Stability</strong></td>
+                        <td>08:00 - 11:00 UTC</td>
+                        <td><span class="status-badge" style="background:rgba(0,183,255,0.1); color:#00b7ff;">Predictable</span></td>
+                        <td>Ideal for support and resistance reversal structures. Cleared of erratic news delivery data.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Premium Footer & Sign-off Ecosystem -->
+    <footer>
+        <div class="watermark-text">Professional Pro Traders</div>
+        <div class="developer-signature-box">
+            <span class="dev-title">Systems Architecture By</span>
+            <span class="dev-signature">Mr. Nethmal Rathnayaka</span>
+        </div>
+    </footer>
+
+    <!-- Tab Switching Controller Script -->
+    <script>
+        function switchPage(pageId) {
+            // Deactivate all contents
+            document.querySelectorAll('.page-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // Deactivate all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Activate specific content and trigger button view
+            document.getElementById(pageId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            // Scroll smoothly to nav window
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
